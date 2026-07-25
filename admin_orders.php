@@ -10,12 +10,7 @@ if (!isset($_SESSION['admin'])) {
 
 
 <?php
-$conn = new mysqli("localhost", "root", "", "jewellery_shop");
-
-// Check connection
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+require_once 'db_connect.php';
 
 
 $sql = "SELECT * FROM orders";

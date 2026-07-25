@@ -1,7 +1,7 @@
 <?php
 
 session_start();
-include 'db_connect1.php'; 
+include 'db_connect.php'; 
 
 ?>
 
