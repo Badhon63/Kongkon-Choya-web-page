@@ -16,7 +16,7 @@ A web application for **Kongkon Choya**, specializing in handmade bangles, tradi
 ## 📁 Database Consolidation
 
 > [!NOTE]
-> All database calls are centralized in **[`db_connect.php`](file:///c:/Users/gsmur/Documents/GitHub/%5Bpersonal%5D/b1t.Kongkon-Choya-web-page/db_connect.php)**. 
+> All database calls are centralized in **[`db_connect.php`](file:///c:/Users/.../Documents/GitHub/%5Bpersonal%5D/b1t.Kongkon-Choya-web-page/db_connect.php)**. 
 > It dynamically supports both **Local Development** (defaulting to `localhost`, `root`, ``, `jewellery_shop`) and **Live Cloud Hosting** (via environment variables).
 
 ---
@@ -96,7 +96,7 @@ Access it via `http://localhost/b1t.Kongkon-Choya-web-page/index.php`.
 ### Why Vercel Requires `vercel.json`
 Vercel is natively designed for static assets and Serverless Node.js functions. Uploading raw `.php` files directly without runtime configuration causes Vercel to serve `.php` files as raw downloadable files (browser downloads an unknown file).
 
-To fix this, our repository includes a **[`vercel.json`](file:///c:/Users/gsmur/Documents/GitHub/%5Bpersonal%5D/b1t.Kongkon-Choya-web-page/vercel.json)** using the `@vercel/php` serverless builder:
+To fix this, our repository includes a **[`vercel.json`](file:///c:/Users/.../Documents/GitHub/%5Bpersonal%5D/b1t.Kongkon-Choya-web-page/vercel.json)** using the `@vercel/php` serverless builder:
 
 ```json
 {
@@ -146,3 +146,17 @@ npx vercel --prod
 - **Database**: MySQL / PostgreSQL
 - **Frontend**: HTML5, CSS3, JavaScript
 - **Hosting**: Vercel (Serverless PHP) + Cloud DB / XAMPP Localhost
+
+---
+
+## 📜 Version History
+
+### `v1.1.0` (2026-07-25)
+- **Vercel Serverless PHP Support**: Added `vercel.json` using the `@vercel/php` runtime builder to process PHP dynamically on Vercel instead of triggering unhandled static downloads.
+- **Database Connection Consolidation**: Unified all database connection logic into [`db_connect.php`](file:///c:/Users/.../Documents/GitHub/%5Bpersonal%5D/b1t.Kongkon-Choya-web-page/db_connect.php) with environment variable support (`DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`, `DB_PORT`) for cloud databases (e.g. Supabase) while preserving local fallback defaults.
+- **Codebase Standardization & Cleanup**: Removed redundant `db_connect1.php` file and updated [`about.php`](file:///c:/Users/.../Documents/GitHub/%5Bpersonal%5D/b1t.Kongkon-Choya-web-page/about.php), [`admin_appointments.php`](file:///c:/Users/.../Documents/GitHub/%5Bpersonal%5D/b1t.Kongkon-Choya-web-page/admin_appointments.php), [`login_check.php`](file:///c:/Users/.../Documents/GitHub/%5Bpersonal%5D/b1t.Kongkon-Choya-web-page/login_check.php), [`admin_orders.php`](file:///c:/Users/.../Documents/GitHub/%5Bpersonal%5D/b1t.Kongkon-Choya-web-page/admin_orders.php), and [`place_order.php`](file:///c:/Users/.../Documents/GitHub/%5Bpersonal%5D/b1t.Kongkon-Choya-web-page/place_order.php) to use `db_connect.php`.
+- **Project Setup Documentation**: Created `README.md` with localhost (XAMPP / PHP built-in server) and live host (Vercel + Supabase) installation guides.
+
+### `v1.0.0`
+- Initial release of Kongkon Choya e-commerce platform with product catalog, order placement, appointment booking, and admin management system.
+
