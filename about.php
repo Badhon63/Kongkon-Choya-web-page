@@ -7,7 +7,7 @@
   <style>
     <?php
 session_start();
-include 'db_connect1.php'; 
+include 'db_connect.php'; 
 define('SITE_EMAIL', 'limaakterbadhon9@gmail.com');
 define('SITE_PHONE', '+8801686404446');
 

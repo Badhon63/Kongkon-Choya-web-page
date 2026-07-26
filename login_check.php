@@ -2,7 +2,7 @@
 <?php
 session_start();
 
-$conn = new mysqli("localhost", "root", "", "jewellery_shop");
+require_once 'db_connect.php';
 
 $username = $_POST['username'];
 $password = $_POST['password'];
