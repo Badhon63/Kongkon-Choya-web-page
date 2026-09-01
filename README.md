@@ -96,21 +96,24 @@ Access it via `http://localhost/b1t.Kongkon-Choya-web-page/index.php`.
 ### Why Vercel Requires `vercel.json`
 Vercel is natively designed for static assets and Serverless Node.js functions. Uploading raw `.php` files directly without runtime configuration causes Vercel to serve `.php` files as raw downloadable files (browser downloads an unknown file).
 
-To fix this, our repository includes a **[`vercel.json`](file:///c:/Users/.../Documents/GitHub/%5Bpersonal%5D/b1t.Kongkon-Choya-web-page/vercel.json)** using the `@vercel/php` serverless builder:
+To fix this, our repository includes a **[`vercel.json`](file:///c:/Users/.../Documents/GitHub/%5Bpersonal%5D/b1t.Kongkon-Choya-web-page/vercel.json)** pointing all routes to a single Serverless Function router ([`api/index.php`](file:///c:/Users/.../Documents/GitHub/%5Bpersonal%5D/b1t.Kongkon-Choya-web-page/api/index.php)):
 
 ```json
 {
   "version": 2,
   "builds": [
     {
-      "src": "*.php",
+      "src": "api/index.php",
       "use": "vercel-php@0.7.1"
     }
   ],
   "routes": [
     {
+      "handle": "filesystem"
+    },
+    {
       "src": "/(.*)",
-      "dest": "/$1"
+      "dest": "/api/index.php"
     }
   ]
 }
@@ -150,6 +153,9 @@ npx vercel --prod
 ---
 
 ## 📜 Version History
+
+### `v1.2.0` (2026-09-01)
+- **Vercel Hobby Plan 12 Serverless Functions Limit Fix**: Created a central Serverless Function router at `api/index.php` and updated `vercel.json` to route requests through a single function entry point instead of creating 14 separate functions for each `.php` file.
 
 ### `v1.1.0` (2026-07-25)
 - **Vercel Serverless PHP Support**: Added `vercel.json` using the `@vercel/php` runtime builder to process PHP dynamically on Vercel instead of triggering unhandled static downloads.
